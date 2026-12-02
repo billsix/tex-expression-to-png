@@ -1,7 +1,9 @@
 # Trim texExpToPng's CLAUDE.md (5,170 B ≈ 1.3K tok, loaded every session)
 
 **Status:** Done — trimmed 2026-09-13 (archived 2026-09-14)
+
 **Priority:** 6
+
 **Difficulty:** 3
 
 **Result:** CLAUDE.md 5,170 B → 4,001 B (−1,169 B, ~23%). Pointerized the "How

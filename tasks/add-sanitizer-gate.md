@@ -3,8 +3,11 @@
 **Status:** implemented + source-level verified 2026-08-03 — one confirmatory
 containerized `make image` (default `RUN_SANITIZERS=1`) still to run (skipped
 here on purpose, see "Verification" below). Not archived until that green.
+
 **Priority:** 5
+
 **Difficulty:** 5
+
 **Created:** 2026-06-16
 
 ## What was done (2026-08-03)

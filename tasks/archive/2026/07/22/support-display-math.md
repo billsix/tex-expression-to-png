@@ -1,6 +1,7 @@
 # Support display math — `standalone` rejects `\[…\]` / `align*`; use `[varwidth]`
 
 **Status:** complete
+
 **Completed:** 2026-07-22 (fix applied + build-verified in this repo). The downstream **mvp rollout**
 (bump the SHA-pin + rebuild) is a separate, already-tracked task in
 `github.com/billsix/modelviewprojection` (`tasks/texexptopng-standalone-display-math.md`); Bill's

@@ -2,9 +2,13 @@
 
 **Status:** complete — applied 2026-08-29 with maintainer approval; `make -n example`
 verified byte-identical before/after.
+
 **Completed:** 2026-08-29
+
 **Priority:** 7
+
 **Difficulty:** 1
+
 **Found:** 2026-08-29 (William Emerison Six <billsix@gmail.com>), during the fleet-wide
 `PODMAN_RUN_FLAGS` fan-out — work record: runClaudeInContainer
 (github.com/billsix/runClaudeInContainer)
