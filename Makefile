@@ -29,6 +29,7 @@ SOURCE_FILES_TO_MOUNT = \
      -v ./meson.build:/root/texExpToPng/meson.build:Z \
      -v ./src/tex_exp_to_png.c:/root/texExpToPng/src/tex_exp_to_png.c:Z \
      -v ./tests:/root/texExpToPng/tests:Z \
+     -v ./.clang-format:/root/.clang-format:Z \
 
 SHELL_SCRIPTS_TO_MOUNT = \
     -v ./entrypoint/shell.sh:/usr/local/bin/shell.sh:Z \
