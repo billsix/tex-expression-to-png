@@ -52,17 +52,42 @@ int main(int argc, char** argv) {
   gchar* fg = NULL;
 
   GOptionEntry entries[] = {
-      {"exp", 'e', 0, G_OPTION_ARG_STRING, &expression,
-       "LaTeX expression to render", "EXPRESSION"},
-      {"file", 'f', 0, G_OPTION_ARG_FILENAME, &filename,
-       "File containing LaTeX expression", "FILE"},
-      {"size", 's', 0, G_OPTION_ARG_INT, &size, "DPI size for output", "SIZE"},
-      {"output", 'o', 0, G_OPTION_ARG_FILENAME, &output, "Output PNG filename",
+      {"exp",
+       'e',
+       0,
+       G_OPTION_ARG_STRING,
+       &expression,
+       "LaTeX expression to render",
+       "EXPRESSION"},
+      {"file",
+       'f',
+       0,
+       G_OPTION_ARG_FILENAME,
+       &filename,
+       "File containing LaTeX expression",
        "FILE"},
-      {"bg", 'b', 0, G_OPTION_ARG_STRING, &bg,
-       "dvipng background color, e.g. Transparent", "COLOR"},
-      {"fg", 'g', 0, G_OPTION_ARG_STRING, &fg,
-       "dvipng foreground color, e.g. \"rgb 1.0 1.0 1.0\"", "COLOR"},
+      {"size", 's', 0, G_OPTION_ARG_INT, &size, "DPI size for output", "SIZE"},
+      {"output",
+       'o',
+       0,
+       G_OPTION_ARG_FILENAME,
+       &output,
+       "Output PNG filename",
+       "FILE"},
+      {"bg",
+       'b',
+       0,
+       G_OPTION_ARG_STRING,
+       &bg,
+       "dvipng background color, e.g. Transparent",
+       "COLOR"},
+      {"fg",
+       'g',
+       0,
+       G_OPTION_ARG_STRING,
+       &fg,
+       "dvipng foreground color, e.g. \"rgb 1.0 1.0 1.0\"",
+       "COLOR"},
       {NULL, 0, 0, 0, NULL, NULL, NULL}};
 
   GError* error = NULL;
@@ -115,8 +140,11 @@ int main(int argc, char** argv) {
   gchar* stderr_output = NULL;
   gint exit_status;
 
-  if (!g_spawn_command_line_sync("latex formula.tex", &stdout_output,
-                                 &stderr_output, &exit_status, &error)) {
+  if (!g_spawn_command_line_sync("latex formula.tex",
+                                 &stdout_output,
+                                 &stderr_output,
+                                 &exit_status,
+                                 &error)) {
     g_printerr("Failed to run latex: %s\n", error->message);
     g_error_free(error);
     fatal_error();
@@ -140,13 +168,19 @@ int main(int argc, char** argv) {
   gchar* bg_opt = bg ? g_strdup_printf("-bg \"%s\" ", bg) : g_strdup("");
   gchar* fg_opt = fg ? g_strdup_printf("-fg \"%s\" ", fg) : g_strdup("");
   gchar* dvipng_cmd =
-      g_strdup_printf("dvipng -D %d -T tight %s%s-o %s formula.dvi", size,
-                      bg_opt, fg_opt, output);
+      g_strdup_printf("dvipng -D %d -T tight %s%s-o %s formula.dvi",
+                      size,
+                      bg_opt,
+                      fg_opt,
+                      output);
   g_free(bg_opt);
   g_free(fg_opt);
 
-  if (!g_spawn_command_line_sync(dvipng_cmd, &stdout_output, &stderr_output,
-                                 &exit_status, &error)) {
+  if (!g_spawn_command_line_sync(dvipng_cmd,
+                                 &stdout_output,
+                                 &stderr_output,
+                                 &exit_status,
+                                 &error)) {
     g_printerr("Failed to run dvipng: %s\n", error->message);
     g_error_free(error);
     g_free(dvipng_cmd);
