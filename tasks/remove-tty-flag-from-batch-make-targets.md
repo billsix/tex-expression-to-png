@@ -1,22 +1,14 @@
 # Remove `-it` from the batch `make` targets that run a container
 
-**Status:** proposed — needs go-ahead
+**Done:** 2026-12-04, overnight batch, branch `overnight-2026-12-04`.
 
-**Priority:** 5
-
-**Difficulty:** 1
-
-**Created:** 2026-11-13 (William Emerison Six <billsix@gmail.com>)
-
-## BLUF
+## What it was
 
 Some Makefile targets pass `-it` (interactive + allocate a TTY) to `podman run` /
 `docker run` even though they run a batch job that needs no terminal. Such a target
 fails where there is no terminal (a CI runner, a cron job, `make format < /dev/null`):
 Docker refuses with "the input device is not a TTY". Remove `-it` from those targets;
-keep it on `make shell` and the other targets listed below. Done means the targets under
-"Remove `-it` from" have no `-it` / `-ti`, still work, and run with no terminal
-attached.
+keep it on `make shell` and the other targets listed below.
 
 ## Context
 
@@ -45,14 +37,11 @@ as found then; match on the content, since the lines may have moved.
 - **A batch target that finishes on its own needs neither**, so `-it` only makes it fail
   without a terminal.
 
-## Plan
+## What was done
 
-1. Delete the `-it` (or `-ti`) from each line under "Remove `-it` from". Leave every
-   other flag as is.
-2. Re-grep the Makefile(s) for `-it` / `-ti` and confirm only the "Keep" targets still
-   carry it.
-3. Verify with no terminal attached: `make format < /dev/null | cat`,
-   `make example < /dev/null | cat`. Each must exit as before; `< /dev/null | cat` gives
-   the container no TTY on either side, so a leftover `-it` fails loudly.
-4. Stage the Makefile(s). No doc change is expected unless a README or `CLAUDE.md`
-   quotes the recipe.
+- `format` and `example` in `Makefile` no longer pass `-it`; `shell` keeps it, and a
+  re-grep finds no other `-it` / `-ti`.
+- Run with no terminal on either side (`make -o image <target> < /dev/null | cat`, on a
+  fresh `make image`): `format` exited 0 (clang-format, then mdformat); `example` exited
+  0 and wrote `output/output.png` (removed afterwards).
+- No README or `CLAUDE.md` quotes either recipe.

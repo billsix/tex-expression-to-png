@@ -128,7 +128,7 @@ update-emacs-packages: ## USE_EMACS=1: rebuild image, wipe+reinstall elpa, strip
 
 .PHONY: format
 format: image ## Format the C code
-	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) -it --rm \
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		--entrypoint /bin/bash \
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
@@ -137,7 +137,7 @@ format: image ## Format the C code
 
 .PHONY: example
 example: image ## Run an example and put the output into the output folder
-	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) -it --rm \
+	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		-v ./output:/output/:Z \
 		$(CONTAINER_NAME) '$$ E = 5 + m*c^2 $$' 800 output.png
 
