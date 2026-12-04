@@ -5,9 +5,6 @@ ARG USE_EMACS=0
 
 COPY entrypoint/dotfiles/.lldbinit /root/.lldbinit
 COPY .clang-format /root
-COPY entrypoint/01-install-base.sh /usr/local/bin
-COPY entrypoint/02-install-emacs.sh /usr/local/bin
-COPY entrypoint/buildDebug.sh /usr/local/bin
 COPY entrypoint/format.sh /usr/local/bin
 COPY entrypoint/lint.sh /usr/local/bin
 COPY entrypoint/shell.sh /usr/local/bin
@@ -21,7 +18,9 @@ COPY entrypoint/entrypoint.sh /
 # `dnf upgrade` + the base (toolchain + TeX Live) install; the ls alias is config, so it
 # stays here under the USE_EMACS check. Emacs packages are never installed here: `make
 # shell` mounts the vendored .emacs.d and init.el byte-compiles its elpa/ on first start.
-RUN  --mount=type=cache,target=/var/cache/libdnf5 \
+RUN --mount=type=bind,source=entrypoint/01-install-base.sh,target=/usr/local/bin/01-install-base.sh \
+    --mount=type=bind,source=entrypoint/02-install-emacs.sh,target=/usr/local/bin/02-install-emacs.sh \
+    --mount=type=cache,target=/var/cache/libdnf5 \
      --mount=type=cache,target=/var/lib/dnf \
      sed -i -e "s@tsflags=nodocs@#tsflags=nodocs@g" /etc/dnf/dnf.conf && \
      echo "keepcache=True" >> /etc/dnf/dnf.conf && \
@@ -47,7 +46,8 @@ RUN  --mount=type=cache,target=/var/cache/libdnf5 \
 COPY meson.build /root/texExpToPng/meson.build
 COPY src /root/texExpToPng/src
 COPY tests /root/texExpToPng/tests
-RUN /usr/local/bin/buildDebug.sh
+RUN --mount=type=bind,source=entrypoint/buildDebug.sh,target=/usr/local/bin/buildDebug.sh \
+    /usr/local/bin/buildDebug.sh
 
 # Gate the normal build on the test suite (smoke render + TeX-free usage error).
 # These are the meson test() targets the sanitizer gate below re-runs under
