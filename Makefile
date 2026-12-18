@@ -63,8 +63,6 @@ image: ## Build podman image to run the examples
                          -t $(CONTAINER_NAME) \
                          --build-arg USE_EMACS=$(USE_EMACS) \
                          --build-arg RUN_SANITIZERS=$(RUN_SANITIZERS) \
-                         $(ELPA_MOUNT) \
-	                 $(TMUX_MOUNT) \
                          .
 
 # --- shell / shell-exec share ONE container invocation, defined here so the two
