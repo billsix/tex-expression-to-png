@@ -196,7 +196,8 @@ which is the point.)
   packages; ASan's runtime ships with clang — both already in the image. No permanent
   change to what the image ships beyond the opt-in gate itself.
 - Nested-podman: `make image` needs no flags (`podman build` doesn't take `--cgroups`);
-  run targets auto-apply `--cgroups=disabled` via `PODMAN_RUN_FLAGS` when nested.
+  run targets auto-apply `--cgroups=disabled` where the cgroup tree is read-only via
+  `PODMAN_RUN_FLAGS` when nested.
 - Don't touch `meson.build`'s default options; sanitized builds are separate setup dirs.
 
 ## Acceptance criteria
