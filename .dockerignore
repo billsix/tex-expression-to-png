@@ -1,0 +1,8 @@
+# Build context: the Dockerfile COPYs src/, tests/ and named files. Keep the history,
+# the vendored Emacs packages, built output, image tars and editor files out of it.
+.git
+output
+**/elpa
+*.tar
+**/*~
+**/#*#
