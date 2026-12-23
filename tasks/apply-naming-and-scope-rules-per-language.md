@@ -1,6 +1,6 @@
 # Apply the naming and scope rules, per language (C, bash)
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (branch `naming-and-scope-2026-12-23`)
 
 **Priority:** 7 (a readability sweep with no deadline)
 
@@ -87,7 +87,12 @@ This task keeps the repository's other shell scripts.
   type-check or build, tests), and record the result.
 - [ ] Write the done-record: what changed, what was left alone and why, per language.
 
-## Open questions
+## Decisions (2026-12-23)
 
-None recorded. Scope (the first plan step) is the executor's call under the whose-code
-rule; ask only if a tree's authorship is unclear.
+Go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-23, with open questions
+left to the agent's discretion. The agent decided:
+
+1. **In scope:** `src/tex_exp_to_png.c`, `tests/*.sh`, and the shell scripts in
+   `entrypoint/`. All of it is the maintainer's.
+2. **C:** a helper with one caller becomes `static`. The locals stay: GLib writes most
+   of them through a pointer, and `main` frees the rest.
